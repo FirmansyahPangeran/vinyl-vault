@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    container_name: vinylvault-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    volumes:
+      - ./app:/var/www/html
+
+  db:
+    image: mysql:8.0
+    container_name: vinylvault-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: vinyl_vault
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - vinyl_db_data:/var/lib/mysql
+
+volumes:
+  vinyl_db_data:
